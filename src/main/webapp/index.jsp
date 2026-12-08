@@ -105,7 +105,7 @@ h1 {
 
 <div class="fire"></div>
 
-<h1>MADHUKIRAN </h1>
+<h1>BOJJIREDDY </h1>
 
 <div class="subtitle">
     AUTOMATE • DEPLOY • INNOVATE
