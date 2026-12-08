@@ -4,8 +4,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>devops</artifactId>
-    <version>24.2.0</version>
+    <artifactId>BOJJIREDDY</artifactId>
+    <version>18.2.0</version>
     <packaging>war</packaging>
 
 	<properties>
