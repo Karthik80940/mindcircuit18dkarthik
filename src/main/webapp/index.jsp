@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IPL Auction 2026 | Players List</title>
+<title>IPL Auction 2027 | Players List</title>
 
 <style>
 * {
