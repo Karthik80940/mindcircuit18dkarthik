@@ -251,7 +251,7 @@ footer {
 
 let players = [
     {
-        name: "",
+        name: "Karthik",
         age: 24,
         role: "Batsman",
         matches: 45,
@@ -262,7 +262,7 @@ let players = [
         highest: 50
     },
     {
-        name: "",
+        name: "hemanth",
         age: 27,
         role: "Bowler",
         matches: 38,
@@ -273,7 +273,7 @@ let players = [
         highest: 75
     },
     {
-        name: "",
+        name: "madhu",
         age: 25,
         role: "All-Rounder",
         matches: 55,
@@ -284,7 +284,7 @@ let players = [
         highest: 100
     },
     {
-        name: "",
+        name: "anandh",
         age: 29,
         role: "Wicketkeeper",
         matches: 60,
