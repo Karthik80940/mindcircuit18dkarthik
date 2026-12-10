@@ -262,7 +262,7 @@ let players = [
         highest: 50
     },
     {
-        name: "hemanth",
+        name: "anandh",
         age: 27,
         role: "Bowler",
         matches: 38,
@@ -273,7 +273,7 @@ let players = [
         highest: 75
     },
     {
-        name: "madhu",
+        name: "rajesh",
         age: 25,
         role: "All-Rounder",
         matches: 55,
