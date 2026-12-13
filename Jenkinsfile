@@ -2,22 +2,22 @@ pipeline {
     agent any
 
     stages {
-        stage('Git checkout') {
+        stage('cloning git') {
             steps {
-                echo 'cloning code from git'
+                echo 'cloning git'
                 git branch: 'main', url: 'https://github.com/Karthik80940/mindcircuit18dkarthik.git'
             }
         }
-         stage('building artifact by maven') {
+        stage('maven') {
             steps {
-                echo 'artifact is generating'
+                echo 'creating war file'
                 sh 'mvn clean install'
             }
         }
-         stage('deploying to artifact in tomcat') {
+        stage('tomcat') {
             steps {
-                echo 'building tomcat'
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://13.50.105.143/')], contextPath: 'funday', war: '**/*.war'
+                echo 'deploying war file'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://13.50.105.143:8090/')], contextPath: 'sunday-funday', war: '**/*.war'
             }
         }
     }
