@@ -17,7 +17,7 @@ pipeline {
          stage('deploying to artifact in tomcat') {
             steps {
                 echo 'building tomcat'
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://16.16.179.13:8090/')], contextPath: 'karthik', war: '**/*.war'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://16.16.179.13:8090/')], contextPath: 'funday', war: '**/*.war'
             }
         }
     }
