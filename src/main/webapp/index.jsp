@@ -175,7 +175,7 @@ footer {
 <body>
 
 <header>
-    <h1>🏏 IPL AUCTION 2026</h1>
+    <h1>🏏 IPL AUCTION 2027</h1>
     <p>Player Database | Stats | Base Price | Live Bid Tracker</p>
 </header>
 
@@ -251,7 +251,7 @@ footer {
 
 let players = [
     {
-        name: "Karthik",
+        name: "Karthik reddy",
         age: 24,
         role: "Batsman",
         matches: 45,
@@ -262,7 +262,7 @@ let players = [
         highest: 50
     },
     {
-        name: "anandh",
+        name: "anandh golla",
         age: 27,
         role: "Bowler",
         matches: 38,
@@ -273,7 +273,7 @@ let players = [
         highest: 75
     },
     {
-        name: "rajesh",
+        name: "rajesh golla",
         age: 25,
         role: "All-Rounder",
         matches: 55,
