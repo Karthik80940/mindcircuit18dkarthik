@@ -241,7 +241,7 @@ footer {
 </div>
 
 <footer>
-    IPL Auction 2026 | Custom Player Management Website
+    IPL Auction 2027 | Custom Player Management Website
 </footer>
 
 <script>
