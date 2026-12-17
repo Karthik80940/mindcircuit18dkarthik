@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('CLONE GITHUB CODE') {
+            steps {
+                script {
+                    try {
+                        echo 'In this stage code will be cloned'
+                        git branch: 'master', url: 'https://github.com/devopstraininghub/mindcircuit177d.git'
+                    }
+                    catch (Exception e) {
+                        echo "Stage 1 failed: ${e.message}"
+                        currentBuild.result = 'UNSTABLE'
+                    }
+                }
+            }
+        }
+
+        stage('Build Artifact') {
+            steps {
+                echo 'This stage builds the code using maven'
+                // sh 'mvn clean install'
+            }
+        }
+    }
+}
