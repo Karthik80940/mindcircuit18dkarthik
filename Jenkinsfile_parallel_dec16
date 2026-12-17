@@ -1,0 +1,41 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('git checkout') {
+            steps {
+                echo 'cloning codes'
+                git branch: 'main', url: 'https://github.com/Karthik80940/mindcircuit18dkarthik.git'
+            }
+        }
+        stage('maven') {
+            steps {
+                echo 'building war file'
+                sh 'mvn clean install'
+            }
+        }
+        stage('multiple envinrinments'){
+        parallel{    
+        
+        stage('tomcat for karthik') {
+            steps {
+                echo 'deploying war file to tomcat'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://3.27.47.240:8090/')], contextPath: 'thursday1', war: '**/*.war'
+            }
+        }
+         stage('tomcat for hemanth') {
+            steps {
+                echo 'deploying war file to tomcat'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://3.27.47.240:8090/')], contextPath: 'thursday2', war: '**/*.war'
+            }
+        }
+         stage('tomcat for saketh') {
+            steps {
+                echo 'deploying war file to tomcat'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://3.27.47.240:8090/')], contextPath: 'thursday3', war: '**/*.war'
+            }
+         }
+        }
+        }
+    }
+}
