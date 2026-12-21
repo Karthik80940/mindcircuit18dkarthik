@@ -1,59 +1,30 @@
-
 pipeline {
-   agent none
+    agent any
+     environment {
+        GIT_URL = 'https://github.com/Karthik80940/mindcircuit18dkarthik.git'
+        GIT_BRANCH = 'main'
+        MAVEN_CMD = 'mvn clean install'
+        TOMCAT_URL = 'http://52.62.196.131:8090/'
+    }
 
     stages {
-        stage('Git Checkout') {
-             agent {
-        label 'test agent'
-    }
+        stage('cloning git') {
             steps {
-                echo 'Cloning codeeeeee'
-                git branch: 'main',
-                url: 'https://github.com/Karthik80940/mindcircuit18dkarthik.git'
-                stash name:'my_code',
-                includes:'**/*',
-                excludes:'.git/**'
+                echo 'cloning git'
+                git branch: "${GIT_BRANCH}", url: "${GIT_URL}"
             }
         }
-
-        stage('Parallel Environment') {
-            parallel {
-                
-
-                stage('Maven Test') {
-                     agent {
-                        label 'maven agent'
-                    }
-                    steps {
-                         unstash 'my_code'
-                        echo 'Running Maven tests'
-                        sh 'mvn clean test'
-                        
-                    }
-                }
-
-                stage('Maven Package') {
-                    agent {
-                        label 'maven agent'
-                    }
-                    steps {
-                         unstash 'my_code'
-                        echo 'Creating WAR file'
-                        sh 'mvn clean package'
-                       
-                    }
-                }
+        stage('maven') {
+            steps {
+                echo "build number:${env.BUILD_NUMBER}"
+                echo 'creating war file'
+                sh "${MAVEN_CMD}"
             }
         }
-        stage('tomcat'){
-            agent {
-                label 'test agent'
-            }
-            steps{
-                unstash 'my_code'
+        stage('tomcat') {
+            steps {
                 echo 'deploying war file'
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://52.62.196.131:8090/')], contextPath: 'monday', war: '**/*.war'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '',  url: "${TOMCAT_URL}")], contextPath: 'sunday-funday', war: '**/*.war'
             }
         }
     }
