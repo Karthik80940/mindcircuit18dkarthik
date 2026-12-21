@@ -8,7 +8,7 @@ pipeline {
         label 'test agent'
     }
             steps {
-                echo 'Cloning code'
+                echo 'Cloning codeeee'
                 git branch: 'main',
                 url: 'https://github.com/Karthik80940/mindcircuit18dkarthik.git'
                 stash name:'my_code',
