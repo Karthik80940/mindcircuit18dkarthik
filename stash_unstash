@@ -46,5 +46,15 @@ pipeline {
                 }
             }
         }
+        stage('tomcat'){
+            agent {
+                label 'test agent'
+            }
+            steps{
+                unstash 'my_code'
+                echo 'deploying war file'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://52.62.196.131:8090/')], contextPath: 'monday', war: '**/*.war'
+            }
+        }
     }
 }
