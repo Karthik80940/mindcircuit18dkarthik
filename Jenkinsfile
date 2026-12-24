@@ -8,6 +8,11 @@ pipeline {
     }
 
     stages {
+        stage('workspace clean'){
+            steps{
+                clesnWs()
+            }
+        }
         stage('cloning git') {
             steps {
                 echo 'cloning git'
