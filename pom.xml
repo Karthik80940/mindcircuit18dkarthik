@@ -17,12 +17,12 @@
 	<distributionManagement>
 		 <snapshotRepository>
 		    <id>NexusRepo</id>
-		    <url>http://13.221.158.24:8081/repository/snapshot-repo/</url>
+		    <url>http://32.197.195.9:8081/repository/karthik-snapshot/</url>
 		 </snapshotRepository>
 		
 		<repository>
 		    <id>NexusRepo</id>
-		    <url>http://13.221.158.24:8081/repository/release-repo/</url>
+		    <url>http://32.197.195.9:8081/repository/karthik-release/</url>
 		</repository>
   	</distributionManagement>
     
