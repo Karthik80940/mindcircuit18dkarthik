@@ -8,9 +8,9 @@ pipeline {
     }
 
     stages {
-        stage('workspace clean'){
+        stage('clean workspace'){
             steps{
-                clesnWs()
+                 cleanWs()
             }
         }
         stage('cloning git') {
